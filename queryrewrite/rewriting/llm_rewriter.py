@@ -8,7 +8,7 @@ from queryrewrite.utils.super_json import SuperJSON
 class LLMRewriter:
     """Rewrites a query using a large language model."""
 
-    def __init__(self, llm: LLMBase,thinking:str='/no_think'):
+    def __init__(self, llm: LLMBase,thinking:str=''):
         self.llm = llm
         self.thinking = thinking
         self.response_parser = SuperJSON()

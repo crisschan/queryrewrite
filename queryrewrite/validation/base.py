@@ -8,6 +8,8 @@ from .validators import (
     pareto_optimal,
     most_detailed,
     llm_semantic_similarity,
+    filter_by_rouge_l_bleu_thresholds,
+    
 )
 from queryrewrite.llm.base import LLMBase
 
@@ -17,12 +19,14 @@ class ValidationMethod(Enum):
     PARETO_OPTIMAL = "pareto_optimal"
     MOST_DETAILED = "most_detailed"
     LLM_SEMANTIC_SIMILARITY = "llm_semantic_similarity"
+    FILTER_BY_ROUGE_L_BLEU_THRESHOLDS = "filter_by_rouge_l_bleu_thresholds"
 
 def validate(
     method: ValidationMethod,
     rewritten_queries: List[RewrittenQuery],
     original_query: str,
     llm: LLMBase = None,
+    thinking:str=''
 ) -> List[RewrittenQuery]:
     """
     Unified entry point for query validation.
@@ -47,6 +51,8 @@ def validate(
     elif method == ValidationMethod.LLM_SEMANTIC_SIMILARITY:
         if not llm:
             raise ValueError("LLM instance is required for this validation method.")
-        return llm_semantic_similarity(rewritten_queries, original_query, llm)
+        return llm_semantic_similarity(rewritten_queries, original_query, llm,thinking)
+    elif method == ValidationMethod.FILTER_BY_ROUGE_L_BLEU_THRESHOLDS:
+        return filter_by_rouge_l_bleu_thresholds(rewritten_queries, original_query)
     else:
         raise ValueError(f"Unknown validation method: {method}")

@@ -15,7 +15,8 @@ def rewrite(
     method: RewriteMethod,
     query: Query,
     glossary: Glossary = None,
-    llm = None
+    llm = None,
+    thinking: str = ''
 ) -> List[RewrittenQuery]:
     """
     Unified entry point for query rewriting.
@@ -32,7 +33,7 @@ def rewrite(
     if method == RewriteMethod.LLM:
         if not llm:
             raise ValueError("LLM instance is required for the LLM method.")
-        rewriter = LLMRewriter(llm)
+        rewriter = LLMRewriter(llm,thinking)
         return rewriter.rewrite(query)
     elif method == RewriteMethod.GLOSSARY:
         if not glossary:
@@ -42,7 +43,7 @@ def rewrite(
     elif method == RewriteMethod.SYNONYM:
         if not llm:
             raise ValueError("LLM instance is required for the SYNONYM method.")
-        rewriter = SynonymRewriter(llm)
+        rewriter = SynonymRewriter(llm,thinking)
         return rewriter.rewrite(query)
     else:
         raise ValueError(f"Unknown rewrite method: {method}")

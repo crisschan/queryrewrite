@@ -28,7 +28,7 @@ class GlossaryRewriter:
         Returns:
             A list of rewritten queries.
         """
-                for word_list in self.glossary:
+        for word_list in self.glossary:
             for word in word_list:
                 jieba.add_word(word)
 

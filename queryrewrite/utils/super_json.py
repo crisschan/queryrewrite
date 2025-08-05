@@ -82,3 +82,20 @@ class SuperJSON(json.JSONDecoder):
     @classmethod
     def load(cls, fp, *args, **kwargs):
         return json.load(fp, *args, **kwargs) 
+
+
+# 便捷函数，方便使用
+def extract_json(s: str, *args, **kwargs) -> Any:
+    """
+    从字符串中提取JSON对象
+    
+    Args:
+        s: 可能包含JSON的字符串
+        
+    Returns:
+        提取的JSON对象
+        
+    Raises:
+        json.JSONDecodeError: 如果无法从字符串中提取有效的JSON
+    """
+    return SuperJSON.loads(s, *args, **kwargs)

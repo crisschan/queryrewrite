@@ -31,21 +31,21 @@ def test_llm_rewriter(mock_llm):
 
 
 def test_glossary_rewriter():
-    """Tests the GlossaryRewriter."""
+    """Tests the GlossaryRewriter with multi-word terms."""
     # Arrange
-    glossary = [["hello", "hi"], ["world", "earth"]]
+    glossary = [["测试", "评估", "评测"], ["大型语言模型", "大模型", "LLM"]]
     rewriter = GlossaryRewriter(glossary)
-    query = {"query": "hello world", "reference": "test reference"}
+    query = {"query": "如何测试大型语言模型？", "reference": "test reference"}
 
     # Act
     result = rewriter.rewrite(query)
 
     # Assert
-    assert len(result) == 4
-    assert {"query": "helloworld", "reference": "test reference"} in result
-    assert {"query": "helloearth", "reference": "test reference"} in result
-    assert {"query": "hiworld", "reference": "test reference"} in result
-    assert {"query": "hiearth", "reference": "test reference"} in result
+    assert len(result) == 9
+    # Check a few examples
+    assert {"query": "如何测试大型语言模型？", "reference": "test reference"} in result
+    assert {"query": "如何评估大模型？", "reference": "test reference"} in result
+    assert {"query": "如何评测LLM？", "reference": "test reference"} in result
 
 
 def test_synonym_rewriter(mock_llm):
