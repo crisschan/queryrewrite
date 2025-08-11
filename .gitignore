@@ -208,3 +208,7 @@ __marimo__/
 .DS_Store
 /examples
 demo.py
+.vscode/settings.json
+.github/workflows/publish.yml
+PUBLISHING.md
+MANIFEST.in
